@@ -310,9 +310,9 @@ const LOGO = {
 };
 /* order on the page: Instagram | YouTube (main) | TikTok. Edit when a new video drops. */
 const VIDEOS = [
-  { pf:"Instagram", title:"I Mailed an AirTag to Apple's CEO", date:"2026-12-27", views:102, img:"img/video-apple-park.jpg", url:"https://www.instagram.com/reel/Dhd2oQWRZ6Y/" },
+  { pf:"Instagram", title:"I Mailed an AirTag to Apple's CEO", date:"2026-12-27", views:118, img:"img/video-apple-park.jpg", url:"https://www.instagram.com/reel/Dhd2oQWRZ6Y/" },
   { pf:"YouTube",   title:"I Mailed an AirTag to Apple's CEO", date:"2026-12-27", views:424, img:"img/video-apple-park.jpg", url:"https://www.youtube.com/shorts/0CBIzAZ52XA", main:true },
-  { pf:"TikTok",    title:"I Mailed an AirTag to Apple's CEO", date:"2026-12-27", views:70,  img:"img/video-apple-park.jpg", url:"https://www.tiktok.com/@worldwideairtags/video/7724091519031905575" },
+  { pf:"TikTok",    title:"I Mailed an AirTag to Apple's CEO", date:"2026-12-27", views:77,  img:"img/video-apple-park.jpg", url:"https://www.tiktok.com/@worldwideairtags/video/7724091519031905575" },
 ];
 $("#vids").innerHTML = VIDEOS.map(v => `
   <a class="vid rv ${v.main ? "main" : ""}" href="${esc(v.url)}" target="_blank" rel="noopener">
