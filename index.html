@@ -6,6 +6,9 @@
 <title>WorldwideAirtags</title>
 <meta name="description" content="Sending AirTags and Samsung trackers across the world. Follow every journey, with real screenshots.">
 <meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="img/logo.png">
 <style>
 :root{
   --bg:#0b0d10; --card:#14171c; --card2:#1a1e24; --line:#242a32;
@@ -31,8 +34,7 @@ nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-
   background:rgba(11,13,16,.7);border-bottom:1px solid rgba(255,255,255,.05)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px}
-.disc{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 38%,#d9dbe0 39% 46%,#fff 47%);
-  box-shadow:0 0 0 2px #2b3038}
+.disc{width:30px;height:30px;border-radius:50%}
 nav .nl a{color:var(--muted);font-size:15px;margin-left:20px;transition:color .2s}
 nav .nl a:hover{color:var(--ink)}
 
@@ -161,7 +163,7 @@ footer{color:#5c636d;font-size:13px;text-align:center;padding:70px 0 50px}
 <div class="glow"></div>
 
 <nav><div class="wrap">
-  <a class="logo" href="#"><span class="disc"></span>WorldwideAirtags</a>
+  <a class="logo" href="#"><img class="disc" src="img/logo.png" alt="">WorldwideAirtags</a>
   <div class="nl"><a href="#trackers">Trackers</a><a href="#latest">Latest</a><a href="#contact">Contact</a></div>
 </div></nav>
 
