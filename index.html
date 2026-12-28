@@ -328,9 +328,9 @@ const LOGO = {
 };
 /* order on the page: Instagram | YouTube (main) | TikTok. Edit when a new video drops. */
 const VIDEOS = [
-  { pf:"Instagram", title:"I'll Post a Tracker to YOU. Which Country Next?", date:"2026-12-28", img:"img/video-post-to-you.jpg", url:"https://www.instagram.com/reel/Dhf6cZ9NbVw/" },
-  { pf:"YouTube",   title:"I'll Post a Tracker to YOU. Which Country Next?", date:"2026-12-28", views:89, img:"img/video-post-to-you.jpg", url:"https://www.youtube.com/shorts/cwQyq57Kdz8", main:true },
-  { pf:"TikTok",    title:"I'll Post a Tracker to YOU. Which Country Next?", date:"2026-12-28", img:"img/video-post-to-you.jpg", url:"https://www.tiktok.com/@worldwideairtags/video/7724391001523047719" },
+  { pf:"Instagram", title:"I'll Post a Tracker to YOU. Which Country Next?", date:"2026-12-28", views:18, img:"img/video-post-to-you.jpg", url:"https://www.instagram.com/reel/Dhf6cZ9NbVw/" },
+  { pf:"YouTube",   title:"I'll Post a Tracker to YOU. Which Country Next?", date:"2026-12-28", views:280, img:"img/video-post-to-you.jpg", url:"https://www.youtube.com/shorts/cwQyq57Kdz8", main:true },
+  { pf:"TikTok",    title:"I'll Post a Tracker to YOU. Which Country Next?", date:"2026-12-28", views:116, img:"img/video-post-to-you.jpg", url:"https://www.tiktok.com/@worldwideairtags/video/7724391001523047719" },
 ];
 $("#vids").innerHTML = VIDEOS.map(v => `
   <a class="vid rv ${v.main ? "main" : ""}" href="${esc(v.url)}" target="_blank" rel="noopener">
