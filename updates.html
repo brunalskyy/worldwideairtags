@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Email updates | WorldwideAirtags</title>
+<meta name="description" content="Sending AirTags and Samsung trackers across the world. Follow every journey, with real screenshots.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="img/logo.png">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="glow"></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="./"><img class="disc" src="img/logo.png" alt="">WorldwideAirtags</a>
+  <div class="nl"><a href="trackers.html"><span class="hm">All t</span><span class="sm">T</span>rackers</a><a href="./#latest">Latest</a><a href="./#contact">Contact</a></div>
+</div></nav>
+
+<main class="wrap"><div class="mid"><h1 id="h">Email updates</h1><p id="p"></p><button class="big" id="b" hidden></button> <a class="all" id="a" href="./#updates" hidden>Sign up or change what you get →</a></div></main>
+<script src="data.js?v=3"></script>
+<script>
+/* opened from the buttons in the emails: #confirm=... or #unsubscribe=...  A tap is needed so email scanners can't press it. */
+const $ = s => document.querySelector(s), [act, token] = location.hash.slice(1).split("=");
+const show = (h, p, link) => { $("#h").textContent = h; $("#p").textContent = p; $("#b").hidden = true; $("#a").hidden = !link; };
+const S = {
+  confirm: { h: "Nearly there", p: "Tap the button to start getting tracker updates.", b: "Confirm my email", ok: ["You're in!", "I'll email you when something happens. See you on the map."] },
+  unsubscribe: { h: "Unsubscribe?", p: "You'll stop getting tracker updates and your email will be deleted.", b: "Unsubscribe", ok: ["Done, you're unsubscribed", "Your email has been deleted. Come back any time."] }
+}[act];
+if (!S || !token || !UPDATES_URL) show("Email updates", "Pick your trackers and get an email when they move.", true);
+else {
+  show(S.h, S.p); $("#b").textContent = S.b; $("#b").hidden = false;
+  $("#b").onclick = async () => {
+    $("#b").disabled = true; $("#b").textContent = "One second...";
+    try {
+      const r = await (await fetch(UPDATES_URL, { method: "POST", body: JSON.stringify({ do: act, token }) })).json();
+      if (r.ok) { show(...S.ok, act === "unsubscribe"); history.replaceState(null, "", location.pathname); }
+      else if (r.why === "link") show("This link has run out", "Links work once and last 3 days. Sign up again to get a new one.", true);
+      else throw 0;
+    } catch { $("#p").textContent = "That didn't work. Check your internet and try again."; $("#b").disabled = false; $("#b").textContent = S.b; }
+  };
+}
+</script>
+</body>
+</html>

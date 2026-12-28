@@ -9,9 +9,14 @@
    progress: 0 to 100 (how far along the trip is)
    update.type: "hl" (good) | "bad" | "" (normal)
    update.date: "YYYY-MM-DDTHH:MM" so they sort properly
+   update.major: true/false = who gets emailed. Left out: "hl" and "bad" count as major
+   After changing updates run: node build-updates.js
    tracker.idle: what to show when it isn't travelling
    home: true = also shown on the front page
    ========================================================= */
+/* the email updates web address (from Google Apps Script). Empty = sign-up form stays hidden */
+const UPDATES_URL = "";
+
 const DEVICES = [
   {
     id: "ID-004", name: "AirTag", kind: "Apple AirTag", app: "Find My", home: true,

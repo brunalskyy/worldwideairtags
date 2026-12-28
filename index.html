@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="img/logo.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="glow"></div>
@@ -49,6 +49,23 @@
   <h2 id="latest" class="rv">Latest updates <small>from every tracker</small></h2>
   <div class="feed" id="feed"></div>
 
+  <section id="updates" hidden>
+    <h2>Get email updates <small>know when a tracker moves</small></h2>
+    <form class="sub" id="sub" novalidate>
+      <fieldset><legend>Which trackers?</legend>
+        <label class="pick"><input type="checkbox" id="subAll" checked> All of them, new ones too</label>
+        <div id="subList"></div>
+      </fieldset>
+      <fieldset><legend>How much?</legend>
+        <label class="pick"><input type="radio" name="level" value="all" checked> Every update</label>
+        <label class="pick"><input type="radio" name="level" value="major"> Just the big ones <small>posted, new country, arrived, lost</small></label>
+      </fieldset>
+      <div class="row"><input type="email" id="subEmail" autocomplete="email" placeholder="Your email" aria-label="Your email" required>
+        <input type="text" id="subWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button>Sign up</button></div>
+      <p class="note" id="subNote" role="status">I only use your email for tracker updates and never share it. Unsubscribe any time and it gets deleted.</p>
+    </form>
+  </section>
+
   <h2 id="how" class="rv">How it works <small>want a tracker sent to you?</small></h2>
   <a class="how rv" href="https://youtu.be/LpLgftyEu8s" target="_blank" rel="noopener">
     <div class="pic" style="background-image:url('img/video-how-it-works.jpg')"><span class="len">1:17</span></div>
@@ -77,7 +94,7 @@
 </div>
 <div class="zoom" id="zoom"><img alt=""></div>
 
-<script src="data.js?v=1"></script>
+<script src="data.js?v=3"></script>
 <script>
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -176,6 +193,33 @@ document.addEventListener("click", e => {
   if (card) openTracker(card.dataset.id);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#zoom").classList.contains("on") ? $("#zoom").classList.remove("on") : closeSheet(); } });
+
+/* ---------- email updates ---------- */
+if (UPDATES_URL) {
+  $("#updates").hidden = false;
+  const want = new URLSearchParams(location.search).get("t");
+  $("#subList").innerHTML = DEVICES.filter(d => !d.retired).map(d => `<label class="pick"><input type="checkbox" value="${esc(d.id)}" ${d.id === want ? "checked" : ""}> ${esc(d.name)} <small>#${esc(d.id)}</small></label>`).join("");
+  const boxes = [...document.querySelectorAll("#subList input")], allBox = $("#subAll"), note = $("#subNote");
+  if (boxes.some(b => b.checked)) allBox.checked = false;
+  allBox.onchange = () => { if (allBox.checked) boxes.forEach(b => b.checked = false); };
+  boxes.forEach(b => b.onchange = () => { allBox.checked = !boxes.some(x => x.checked); });
+  const say = (t, bad) => { note.textContent = t; note.className = "note " + (bad ? "no" : "yes"); };
+  $("#sub").onsubmit = async e => {
+    e.preventDefault();
+    const btn = $("#sub button"), email = $("#subEmail").value.trim(), ids = boxes.filter(b => b.checked).map(b => b.value);
+    if (!$("#subEmail").checkValidity()) return say("That email doesn't look right. Check it and try again.", true);
+    if (!allBox.checked && !ids.length) return say("Pick at least one tracker.", true);
+    btn.disabled = true; say("Signing you up...");
+    try {
+      const r = await (await fetch(UPDATES_URL, { method: "POST", body: JSON.stringify({ do: "signup", email, website: $("#subWeb").value,
+        trackers: allBox.checked ? "all" : ids, level: $("#sub").level.value }) })).json();
+      if (r.ok) { say("Check your inbox and tap the button in the email to finish. Look in spam if it's not there."); $("#subEmail").value = ""; }
+      else say(r.why === "email" ? "That email doesn't look right. Check it and try again." : r.why === "busy" ? "Too many sign-ups today. Try again tomorrow." : "That didn't work. Try again in a minute.", true);
+    } catch { say("Couldn't connect. Check your internet and try again.", true); }
+    btn.disabled = false;
+  };
+  if (want || location.hash === "#updates") $("#updates").scrollIntoView();
+}
 
 /* card spotlight follows mouse */
 document.querySelectorAll(".trk").forEach(c => c.addEventListener("pointermove", e => {

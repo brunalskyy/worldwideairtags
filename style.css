@@ -196,3 +196,17 @@ footer{color:#5c636d;font-size:13px;text-align:center;padding:70px 0 50px}
 nav .nl a{white-space:nowrap}.sm{display:none}
 @media(max-width:560px){.hm{display:none}.sm{display:inline}}
 @media(max-width:560px){nav .wrap{padding:0 16px}nav .logo{font-size:15px;gap:8px}nav .nl a{font-size:13.5px;margin-left:11px}}
+
+/* email updates */
+[hidden]{display:none!important}
+.sub{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+.sub fieldset{border:0;padding:0;margin:0;min-width:0}.sub legend{font-weight:700;margin-bottom:8px;padding:0}
+.pick{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;color:#c9cfd7;flex-wrap:wrap}.pick input{width:18px;height:18px;margin:0;accent-color:var(--green)}.pick small{color:var(--muted)}
+.sub .row,.sub .note{grid-column:1/-1}.sub .row{display:flex;gap:10px}
+.sub input[type=email]{flex:1;min-width:0;font:inherit;color:var(--ink);background:#0f1215;border:1px solid #39414c;border-radius:12px;padding:12px 14px}
+.sub button,.big{font:700 16px "Inter",system-ui,sans-serif;color:#06210d;background:var(--green);border:0;border-radius:12px;padding:12px 22px;cursor:pointer}.sub button:disabled,.big:disabled{opacity:.55;cursor:default}
+.sub input:focus-visible,.sub button:focus-visible,.big:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hp{position:absolute;left:-9999px}.note{margin:0;color:var(--muted);font-size:14px}.note.yes{color:var(--green)}.note.no{color:var(--red)}
+.mid{padding:80px 0;max-width:560px}.mid h1{font-size:clamp(32px,6vw,48px);letter-spacing:-1.6px;line-height:1.08;margin:0 0 12px}.mid p{color:var(--muted);margin:0 0 24px}
+@media(max-width:640px){.sub{grid-template-columns:1fr;padding:18px}.sub .row{flex-direction:column}}
+section[id],h2[id]{scroll-margin-top:80px}#updates h2{margin-top:64px;flex-wrap:wrap}
