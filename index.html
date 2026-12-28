@@ -106,6 +106,15 @@ h2 small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
 .vid .info b{display:block;font-size:15px;line-height:1.3}
 .vid .info small{color:var(--muted);font-size:13px}
 @media(max-width:760px){.vids{grid-template-columns:repeat(3,1fr);gap:8px}.vid .info{padding:10px}.vid .info b{font-size:12px}.vid .info small{font-size:11px}.vid .play{width:40px;height:40px;margin:-20px 0 0 -20px}.vid .pf{font-size:0;gap:0;left:6px;bottom:6px;padding:5px}.vid .pf svg{width:16px;height:16px}.vid .mainc{display:none}.vids{grid-template-columns:1fr 1.2fr 1fr}}
+.how{display:grid;grid-template-columns:1.25fr 1fr;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s,border-color .35s}
+.how:hover{transform:translateY(-4px);border-color:#3a424d}
+.how .pic{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat}
+.how .pic .len{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.8);color:#fff;font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px}
+.how .txt{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.how .txt b{font-size:24px;letter-spacing:-.4px;line-height:1.2}
+.how .txt p{margin:0;color:#b9c0c9;font-size:15px;line-height:1.5}
+.how .txt .w{color:var(--green);font-weight:700;font-size:15px}
+@media(max-width:760px){.how{grid-template-columns:1fr}.how .txt{padding:18px}.how .txt b{font-size:20px}}
 .feed{display:grid;gap:14px}
 .up{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);
   border-radius:18px;padding:14px;cursor:pointer;transition:background .25s,transform .3s}
@@ -212,6 +221,12 @@ footer{color:#5c636d;font-size:13px;text-align:center;padding:70px 0 50px}
 
   <h2 id="latest" class="rv">Latest updates <small>from every tracker</small></h2>
   <div class="feed" id="feed"></div>
+
+  <h2 id="how" class="rv">How it works <small>want a tracker sent to you?</small></h2>
+  <a class="how rv" href="https://youtu.be/LpLgftyEu8s" target="_blank" rel="noopener">
+    <div class="pic" style="background-image:url('img/video-how-it-works.jpg')"><span class="len">1:17</span></div>
+    <div class="txt"><b>Get a tracker sent to you</b><p>I post it to you and you post it back, or you send me yours and I send it back. Under 18? Ask a parent first.</p><span class="w">Watch on YouTube ↗</span></div>
+  </a>
 
   <h2 id="contact" class="rv">Get involved <small>ideas for the next trip?</small></h2>
   <div class="links rv">
