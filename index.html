@@ -9,188 +9,14 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="img/logo.png">
-<style>
-:root{
-  --bg:#0b0d10; --card:#14171c; --card2:#1a1e24; --line:#242a32;
-  --ink:#f3f5f7; --muted:#8b939e; --green:#34c759; --blue:#3b82f6; --amber:#f5a524; --red:#ff5a4f;
-  --r:22px;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-
-/* background glow */
-.glow{position:fixed;inset:-20vh -20vw auto;height:80vh;pointer-events:none;z-index:-1;
-  background:radial-gradient(40% 50% at 30% 30%,rgba(52,199,89,.16),transparent 70%),
-             radial-gradient(35% 45% at 75% 20%,rgba(59,130,246,.14),transparent 70%);
-  animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(4vw,3vh,0) scale(1.05)}}
-
-/* nav */
-nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:rgba(11,13,16,.7);border-bottom:1px solid rgba(255,255,255,.05)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px}
-.disc{width:30px;height:30px;border-radius:50%}
-nav .nl a{color:var(--muted);font-size:15px;margin-left:20px;transition:color .2s}
-nav .nl a:hover{color:var(--ink)}
-
-/* hero */
-.hero{padding:76px 0 40px;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
-  border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.02)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
-.dot:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--green);animation:ping 1.8s ease-out infinite}
-@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(2.2);opacity:0}}
-.hero h1{font-size:clamp(40px,7.5vw,78px);line-height:1;letter-spacing:-2.5px;margin:22px 0 16px;font-weight:800}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--green),#7ee7a0 50%,var(--blue));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto}
-.stats{display:flex;justify-content:center;gap:36px;margin-top:34px;flex-wrap:wrap}
-.stats b{display:block;font-size:30px;letter-spacing:-1px}
-.stats span{color:var(--muted);font-size:13px}
-
-/* route svg */
-.route{margin:46px auto 0;max-width:760px}
-.route svg{width:100%;height:auto;display:block}
-.route .arc{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-32}}
-
-h2{font-size:24px;letter-spacing:-.6px;margin:64px 0 18px;display:flex;align-items:baseline;gap:10px}
-h2 small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
-
-/* tracker cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.trk{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
-  border-radius:var(--r);padding:22px;cursor:pointer;overflow:hidden;
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
-.trk:hover{transform:translateY(-4px);border-color:#38404b;box-shadow:0 18px 50px -20px rgba(0,0,0,.8)}
-.trk:before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;
-  background:radial-gradient(60% 80% at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),transparent 60%)}
-.trk:hover:before{opacity:1}
-.trk .top{display:flex;justify-content:space-between;align-items:center}
-.idc{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);background:#0f1215;border:1px solid var(--line);
-  border-radius:8px;padding:3px 8px}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
-.badge i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.moving{color:var(--green)} .moving i{animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-.back,.chip.back{color:var(--amber)} .chip.moving{color:var(--green)} .done{color:var(--blue)} .waiting{color:var(--muted)}
-.trk h3{font-size:22px;letter-spacing:-.5px;margin:18px 0 4px}
-.trk .rt{color:var(--muted);font-size:15px}
-.bar{height:6px;border-radius:99px;background:#0f1215;margin:20px 0 10px;overflow:hidden}
-.bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--blue));
-  width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.trk .foot{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-.trk .go{position:absolute;right:20px;bottom:18px;opacity:0;transform:translateX(-6px);transition:.3s;font-size:18px}
-.trk:hover .go{opacity:1;transform:none}
-
-/* latest updates */
-.vids{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;align-items:center}
-.vid{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s,border-color .35s}
-.vid:hover{transform:translateY(-4px);border-color:#3a424d}
-.vid .shot{position:relative;aspect-ratio:9/16;max-height:440px;width:100%;background:#000 center/cover no-repeat}
-.vid .shot:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}
-.vid .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:1;transition:transform .35s}
-.vid:hover .play{transform:scale(1.12)}
-.vid .play:before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-.vid .pf{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:6px 12px 6px 8px;border-radius:12px;color:#fff;background:rgba(12,14,18,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08)}
-.vid .pf svg{width:20px;height:20px;flex:none}
-.vid .mainc{position:absolute;right:12px;bottom:16px;z-index:1;font-size:11px;font-weight:700;padding:6px 10px;border-radius:12px;background:#ff0033;color:#fff}
-.vid.main{border-color:#3a2a2e;box-shadow:0 20px 60px -20px rgba(255,0,51,.35)}
-.vid.main .shot{max-height:none}
-.vid .info{padding:14px 16px}
-.vid .info b{display:block;font-size:15px;line-height:1.3}
-.vid .info small{color:var(--muted);font-size:13px}
-@media(max-width:760px){.vids{grid-template-columns:repeat(3,1fr);gap:8px}.vid .info{padding:10px}.vid .info b{font-size:12px}.vid .info small{font-size:11px}.vid .play{width:40px;height:40px;margin:-20px 0 0 -20px}.vid .pf{font-size:0;gap:0;left:6px;bottom:6px;padding:5px}.vid .pf svg{width:16px;height:16px}.vid .mainc{display:none}.vids{grid-template-columns:1fr 1.2fr 1fr}}
-.how{display:grid;grid-template-columns:1.25fr 1fr;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s,border-color .35s}
-.how:hover{transform:translateY(-4px);border-color:#3a424d}
-.how .pic{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat}
-.how .pic .len{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.8);color:#fff;font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px}
-.how .txt{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.how .txt b{font-size:24px;letter-spacing:-.4px;line-height:1.2}
-.how .txt p{margin:0;color:#b9c0c9;font-size:15px;line-height:1.5}
-.how .txt .w{color:var(--green);font-weight:700;font-size:15px}
-@media(max-width:760px){.how{grid-template-columns:1fr}.how .txt{padding:18px}.how .txt b{font-size:20px}}
-.feed{display:grid;gap:14px}
-.up{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);
-  border-radius:18px;padding:14px;cursor:pointer;transition:background .25s,transform .3s}
-.up:hover{background:var(--card2);transform:translateX(4px)}
-.thumb{width:96px;height:96px;border-radius:14px;background:#0f1215 center/cover no-repeat;border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-size:30px}
-.up .when{font-size:13px;color:var(--muted)}
-.up h4{margin:2px 0;font-size:17px;letter-spacing:-.2px}
-.up p{margin:0;color:#b9c0c9;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
-/* contact */
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.lk{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;padding:16px 18px;font-weight:600;transition:border-color .25s,transform .3s}
-.lk:hover{border-color:#3a424d;transform:translateY(-2px)}
-.lk small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:2px}
-.lk span.ar{color:var(--muted);transition:transform .3s}
-.lk:hover span.ar{transform:translate(3px,-3px);color:var(--ink)}
-
-footer{color:#5c636d;font-size:13px;text-align:center;padding:70px 0 50px}
-
-/* reveal on scroll */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-/* detail sheet */
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  opacity:0;pointer-events:none;transition:opacity .35s;z-index:10}
-.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:760px;max-height:92vh;overflow:auto;z-index:11;
-  background:#111418;border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;padding:14px 24px 40px;
-  transform:translateY(105%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.9,.2,1),visibility 0s .5s}
-.open .sheet-bg{opacity:1;pointer-events:auto}
-.open .sheet{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
-.grab{width:44px;height:5px;border-radius:99px;background:#2e343d;margin:0 auto 16px}
-.x{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#181c21;
-  color:var(--ink);font-size:18px;cursor:pointer}
-.sheet h3{font-size:30px;letter-spacing:-1px;margin:10px 0 4px}
-.sheet .rt{color:var(--muted)}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
-.chip{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:#c6ccd4}
-.chip.back{color:var(--amber)} .chip.moving{color:var(--green)} .chip.done{color:var(--blue)}
-.tl{list-style:none;margin:26px 0 0;padding:0;position:relative}
-.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--green),var(--line))}
-.st{position:relative;padding:0 0 30px 34px;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
-.open .st{opacity:1;transform:none}
-.st:before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:#111418;border:2px solid var(--muted)}
-.st.hl:before{border-color:var(--green);background:var(--green);box-shadow:0 0 0 5px rgba(52,199,89,.15)}
-.st.bad:before{border-color:var(--red);background:var(--red);box-shadow:0 0 0 5px rgba(255,90,79,.15)}
-.st .when{font-size:13px;color:var(--muted)}
-.st h4{margin:2px 0 4px;font-size:18px}
-.st p{margin:0;color:#c3c9d1}
-.st img{display:block;margin-top:14px;width:100%;max-width:280px;border-radius:18px;border:1px solid var(--line);cursor:zoom-in;
-  transition:transform .3s}
-.st img:hover{transform:scale(1.02)}
-
-.zoom{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:20px;
-  opacity:0;pointer-events:none;transition:opacity .3s}
-.zoom.on{opacity:1;pointer-events:auto}
-.zoom img{max-height:92vh;max-width:94vw;border-radius:18px;transform:scale(.94);transition:transform .35s}
-.zoom.on img{transform:none}
-
-@media (max-width:560px){
-  .hero{padding-top:54px}
-  nav .nl a{margin-left:14px}
-  .up{grid-template-columns:72px 1fr}
-  .thumb{width:72px;height:72px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.st{opacity:1;transform:none}}
-</style>
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
 <div class="glow"></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#"><img class="disc" src="img/logo.png" alt="">WorldwideAirtags</a>
-  <div class="nl"><a href="#trackers">Trackers</a><a href="#latest">Latest</a><a href="#contact">Contact</a></div>
+  <div class="nl"><a href="trackers.html"><span class="hm">All t</span><span class="sm">T</span>rackers</a><a href="#latest">Latest</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <main class="wrap">
@@ -215,6 +41,7 @@ footer{color:#5c636d;font-size:13px;text-align:center;padding:70px 0 50px}
 
   <h2 id="trackers" class="rv">Trackers <small>tap one to see its journey</small></h2>
   <div class="grid" id="grid"></div>
+  <a class="all" href="trackers.html">See all trackers and past journeys →</a>
 
   <h2 id="videos" class="rv">Latest videos <small>watch the newest one</small></h2>
   <div class="vids" id="vids"></div>
@@ -250,48 +77,8 @@ footer{color:#5c636d;font-size:13px;text-align:center;padding:70px 0 50px}
 </div>
 <div class="zoom" id="zoom"><img alt=""></div>
 
+<script src="data.js?v=1"></script>
 <script>
-/* =========================================================
-   ADD NEW TRACKERS / UPDATES HERE
-   status: "moving" | "back" | "done" | "waiting"
-   progress: 0 to 100 (how far along the trip is)
-   update.type: "hl" (good) | "bad" | "" (normal)
-   update.date: "YYYY-MM-DDTHH:MM" so they sort properly
-   ========================================================= */
-const TRACKERS = [
-  {
-    id: "ID-004", name: "AirTag to Apple Park", tracker: "Apple AirTag", app: "Find My",
-    from: "London, UK", to: "Apple Park, Cupertino", km: 8637, icon: "🍎",
-    status: "moving", statusText: "On its way", progress: 8, carrier: "Royal Mail International Tracked",
-    updates: [
-      { date: "2026-12-23T09:15", title: "Postage booked",
-        text: "Royal Mail International Tracked to John Ternus, Apple's CEO, at 1 Apple Park Way. A letter goes inside asking for it to be sent back." },
-      { date: "2026-12-25T11:59", title: "Posted in the postbox", type: "hl",
-        text: "Dropped in the postbox on Christmas Day. Still in London, with 8,637 km to go to Apple Park.",
-        img: "img/2026-12-25-airtag-london.jpg" }
-    ]
-  },
-  {
-    id: "ID-001", name: "Samsung tracker to Poland", tracker: "UGREEN card tracker", app: "Samsung Find",
-    from: "London, UK", to: "Łódź, Poland", km: 1450, icon: "🇵🇱",
-    status: "back", statusText: "Returned", progress: 100, carrier: "Evri International",
-    updates: [
-      { date: "2026-12-21T21:09", title: "Collected by Evri",
-        text: "A New Year card for my grandma in Łódź, with a tracker card hidden inside." },
-      { date: "2026-12-22T12:00", title: "Two days in the van",
-        text: "The tracker showed it riding around in the courier's van for two days. Evri's own tracking just said \"collected\"." },
-      { date: "2026-12-23T23:04", title: "Evri depot, Weybridge",
-        text: "Spotted by a nearby Galaxy phone at the depot, before Evri's tracking even updated.",
-        img: "img/2026-12-23-id001-weybridge.jpg" },
-      { date: "2026-12-24T05:22", title: "Return to sender", type: "bad",
-        text: "Most likely the X-ray spotted the battery. Evri International doesn't take trackers, so it got sent back." },
-      { date: "2026-12-27T16:12", title: "Back home, plot twist", type: "hl",
-        text: "The tracker came back safe, and my grandma visited the UK so she got her card by hand. Lesson learned: Royal Mail for trackers abroad.",
-        img: "img/2026-12-27-id001-home.jpg" }
-    ]
-  }
-];
-
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -300,9 +87,10 @@ const ago = d => { const s = (Date.now() - new Date(d)) / 1000, dd = Math.floor(
   return dd > 0 ? `${dd} day${dd > 1 ? "s" : ""} ago` : s > 3600 ? `${Math.floor(s/3600)}h ago` : "just now"; };
 
 /* ---------- stats ---------- */
-const totalKm = TRACKERS.reduce((a, t) => a + t.km, 0);
-const updatesN = TRACKERS.reduce((a, t) => a + t.updates.length, 0);
-$("#stats").innerHTML = [[TRACKERS.length, "trackers"], [totalKm.toLocaleString() + " km", "of journeys"], [updatesN, "updates"]]
+const trips = DEVICES.flatMap(d => d.journeys);
+const totalKm = trips.reduce((a, t) => a + t.km, 0);
+const updatesN = trips.reduce((a, t) => a + t.updates.length, 0);
+$("#stats").innerHTML = [[DEVICES.length, "trackers"], [totalKm.toLocaleString() + " km", "of journeys"], [updatesN, "updates"]]
   .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
 const live = TRACKERS.filter(t => t.status === "moving").length;
 $("#liveTxt").textContent = live ? `${live} tracker${live > 1 ? "s" : ""} on the move` : "Tracking live";
@@ -367,7 +155,8 @@ function openTracker(id) {
       <li class="st ${u.type || ""}" style="transition-delay:${.12 + i * .07}s">
         <div class="when">${fmt(u.date)}</div><h4>${esc(u.title)}</h4><p>${esc(u.text)}</p>
         ${u.img ? `<img src="${esc(u.img)}" alt="${esc(u.title)}" loading="lazy">` : ""}
-      </li>`).join("")}</ol>`;
+      </li>`).join("")}</ol>
+    <a class="all" href="trackers.html#${t.id}">All journeys for this tracker →</a>`;
   $("#sheet").scrollTop = 0;
   requestAnimationFrame(() => document.body.classList.add("open"));
   document.body.style.overflow = "hidden";

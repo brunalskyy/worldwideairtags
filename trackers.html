@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All trackers | WorldwideAirtags</title>
+<meta name="description" content="Sending AirTags and Samsung trackers across the world. Follow every journey, with real screenshots.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="img/logo.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="glow"></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="./"><img class="disc" src="img/logo.png" alt="">WorldwideAirtags</a>
+  <div class="nl"><a href="trackers.html"><span class="hm">All t</span><span class="sm">T</span>rackers</a><a href="./#latest">Latest</a><a href="./#contact">Contact</a></div>
+</div></nav>
+
+<main class="wrap" id="app"></main>
+<div class="wrap"><footer>WorldwideAirtags · Not affiliated with Apple or Samsung</footer></div>
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script src="data.js?v=1"></script>
+<script>
+/* trackers.html          = every tracker
+   trackers.html#ID-004   = one tracker, newest journey open
+   trackers.html#ID-004/2 = one tracker, its 2nd journey open (1 = its first ever) */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = d => new Date(d).toLocaleString("en-GB", { weekday:"short", day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+const day = d => new Date(d).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const moving = d => d.journeys[0]?.status === "moving";
+const state = d => d.retired ? ["retired", "Retired"] : moving(d) ? ["moving", d.journeys[0].statusText] : ["home", "At home"];
+let filter = "all";
+
+function list() {
+  document.title = "All trackers | WorldwideAirtags";
+  const F = { all: ["All", () => true], moving: ["On the move", moving], home: ["At home", d => !moving(d) && !d.retired], retired: ["Retired", d => d.retired] };
+  $("#app").innerHTML = `
+    <header class="phead"><h1>All trackers</h1><p>Tap a tracker to see everywhere it's been.</p></header>
+    <div class="fil">${Object.entries(F).map(([k, [n, f]]) => `<button data-f="${k}" class="${k === filter ? "on" : ""}">${n} ${DEVICES.filter(f).length}</button>`).join("")}</div>
+    <div class="grid">${DEVICES.filter(F[filter][1]).map(d => {
+      const [c, s] = state(d), j = d.journeys[0], km = d.journeys.reduce((a, x) => a + x.km, 0);
+      return `<a class="trk" href="#${esc(d.id)}">
+        <div class="top"><span class="idc">#${esc(d.id)}</span><span class="badge ${c}"><i></i>${esc(s)}</span></div>
+        <h3>${esc(d.name)}</h3><div class="rt">${esc(d.kind)}</div>
+        <p class="now">${j ? `${j.icon} ${moving(d) ? "Now" : "Last trip"}: ${esc(j.from.split(",")[0])} → ${esc(j.to.split(",")[0])}` : esc(d.idle)}</p>
+        <div class="cnt"><span>${d.journeys.length ? plural(d.journeys.length, "journey") : "No journeys yet"}</span><span>${km ? km.toLocaleString() + " km" : ""}</span></div>
+      </a>`; }).join("")}</div>`;
+}
+
+function detail(d, n) {
+  document.title = `${d.name} #${d.id} | WorldwideAirtags`;
+  const [c, s] = state(d), J = d.journeys, open = n ? J.length - n : 0, km = J.reduce((a, x) => a + x.km, 0);
+  const one = (j, i) => `
+    <section class="jn ${i === open ? "on" : ""}" id="j${J.length - i}">
+      <button class="jh" aria-expanded="${i === open}"><span><b>${j.icon} ${esc(j.name)}</b><small>${esc(j.from)} → ${esc(j.to)} · ${day(j.updates[0].date)} · ${j.km.toLocaleString()} km</small></span>
+        <span class="badge ${j.status}"><i></i>${esc(j.statusText)}</span><span class="ch">⌄</span></button>
+      <div class="jb"><div class="meta"><span class="chip">${esc(j.carrier)}</span><span class="chip">${plural(j.updates.length, "update")}</span></div>
+        <ol class="tl">${j.updates.slice().reverse().map(u => `
+          <li class="st ${u.type || ""}"><div class="when">${fmt(u.date)}</div><h4>${esc(u.title)}</h4><p>${esc(u.text)}</p>
+          ${u.img ? `<img src="${esc(u.img)}" alt="${esc(u.title)}" loading="lazy">` : ""}</li>`).join("")}</ol></div>
+    </section>`;
+  $("#app").innerHTML = `
+    <a class="backl" href="trackers.html#">← All trackers</a>
+    <header class="dh"><span class="idc">#${esc(d.id)}</span><h1>${esc(d.name)}</h1><p>${esc(d.about)}</p>
+      <div class="meta"><span class="chip badge ${c}"><i></i>${esc(s)}</span><span class="chip">${esc(d.kind)}</span>${d.app ? `<span class="chip">${esc(d.app)}</span>` : ""}
+      ${km ? `<span class="chip">${km.toLocaleString()} km in total</span>` : ""}</div></header>
+    ${J.length ? `<h2>${moving(d) ? "On its journey now" : "Latest journey"}</h2>${one(J[0], 0)}` : `<h2>Journeys</h2><div class="empty">No journeys yet. Want it to come to you? <a href="./#contact" style="color:var(--green);font-weight:700">Get in touch</a></div>`}
+    ${J.length > 1 ? `<h2>Previous journeys <small>tap one to open it</small></h2>${J.slice(1).map((j, i) => one(j, i + 1)).join("")}` : ""}`;
+}
+
+function route() {
+  const [id, n] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const d = DEVICES.find(x => x.id === id);
+  d ? detail(d, Math.min(Math.max(+n || 0, 0), d.journeys.length)) : list();
+  const el = d && n && $("#j" + n); el ? el.scrollIntoView({ block: "center" }) : scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]"), h = e.target.closest(".jh"), img = e.target.closest(".st img");
+  if (f) { filter = f.dataset.f; list(); }
+  if (h) h.setAttribute("aria-expanded", h.parentElement.classList.toggle("on"));
+  if (img) { $("#zoom img").src = img.src; $("#zoom").classList.add("on"); }
+  else if (e.target.closest("#zoom")) $("#zoom").classList.remove("on");
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#zoom").classList.remove("on"); });
+</script>
+</body>
+</html>
