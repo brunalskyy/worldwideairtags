@@ -1,6 +1,7 @@
 /* WorldwideAirtags email updates
    Lives in a private Google Sheet. Nobody's email ever goes on the website.
-   Run "setup" once, then Deploy > New deployment > Web app. */
+   Run "setup" once, then Deploy > New deployment > Web app.
+   @OnlyCurrentDoc  (it can only touch this one Sheet) */
 
 const SITE = 'https://worldwideairtags.com/';
 const REPLY_TO = 'hello@worldwideairtags.com';
@@ -11,8 +12,6 @@ const COLS = ['email', 'status', 'trackers', 'level', 'token', 'newTrackers', 'n
 
 /* ---------- run this once ---------- */
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  PropertiesService.getScriptProperties().setProperty('SHEET', ss.getId());
   sheet_('People', COLS);
   sheet_('Queue', ['email', 'token', 'updates', 'tries']);
   // everything already on the site counts as old, so nobody gets emailed about it
@@ -154,7 +153,7 @@ function token_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/
 function reply_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function getUpdates_() { return JSON.parse(UrlFetchApp.fetch(SITE + 'updates.json?t=' + Date.now()).getContentText()); }
 function sheet_(name, head) {
-  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET'));
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(name);
   if (!sh) { sh = ss.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1); }
   return sh;
