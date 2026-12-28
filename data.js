@@ -15,7 +15,7 @@
    home: true = also shown on the front page
    ========================================================= */
 /* the email updates web address (from Google Apps Script). Empty = sign-up form stays hidden */
-const UPDATES_URL = "";
+const UPDATES_URL = "https://script.google.com/macros/s/AKfycby7zqLKjwEvJB9gZfZxLzcS9e89Y-m-7qC4ahXW9qqqK0pz-LlCo2J4vAc9b1sGnzN-/exec";
 
 const DEVICES = [
   {
