@@ -42,7 +42,10 @@ const DEVICES = [
             img: "img/2026-12-25-airtag-london.jpg" },
           { date: "2026-12-29T13:49", title: "It's finally moving!", type: "hl",
             text: "After four days in a postbox over Christmas, Royal Mail has picked it up. It's on the road in South West London.",
-            img: "img/apple-2026-12-29-moving.jpg" }
+            img: "img/apple-2026-12-29-moving.jpg" },
+          { date: "2026-12-29T14:02", title: "Going round the area",
+            text: "It hasn't gone far yet. It looks like it's riding along on the rest of the post round before heading to the depot.",
+            img: "img/apple-2026-12-29-round.jpg" }
         ]
       }
     ]
