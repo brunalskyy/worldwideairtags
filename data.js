@@ -42,7 +42,13 @@ const DEVICES = [
             img: "img/2026-12-25-airtag-london.jpg" },
           { date: "2026-12-29T17:32", title: "Left my area in the courier's van", type: "hl", major: false,
             text: "After four days in the postbox over Christmas, it got picked up and has left my area. It's now in Wandsworth, London.",
-            img: "img/apple-2026-12-29-left.jpg" }
+            img: "img/apple-2026-12-29-left.jpg" },
+          { date: "2026-12-29T18:55", title: "Please, not Evri", major: false,
+            text: "It drove right past two Evri locations in South London. It's with Royal Mail, so it's safe. Probably.",
+            img: "img/apple-2026-12-29-evri.jpg" },
+          { date: "2026-12-29T20:27", title: "Arrived at Mount Pleasant Mail Centre", type: "hl",
+            text: "It's at one of Royal Mail's most famous sorting offices, in central London. The Postal Museum is right next door.",
+            img: "img/apple-2026-12-29-mount-pleasant.jpg" }
         ]
       }
     ]
