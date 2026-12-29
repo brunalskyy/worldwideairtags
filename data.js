@@ -40,12 +40,9 @@ const DEVICES = [
           { date: "2026-12-25T11:59", title: "Posted in the postbox", type: "hl",
             text: "Dropped in the postbox on Christmas Day. Still in London, with 8,637 km to go to Apple Park.",
             img: "img/2026-12-25-airtag-london.jpg" },
-          { date: "2026-12-29T13:49", title: "It's finally moving!", type: "hl",
-            text: "After four days in a postbox over Christmas, Royal Mail has picked it up. It's on the road in South West London.",
-            img: "img/apple-2026-12-29-moving.jpg" },
-          { date: "2026-12-29T14:02", title: "Going round the area",
-            text: "It hasn't gone far yet. It looks like it's riding along on the rest of the post round before heading to the depot.",
-            img: "img/apple-2026-12-29-round.jpg" }
+          { date: "2026-12-29T17:32", title: "Left my area in the courier's van", type: "hl", major: false,
+            text: "After four days in the postbox over Christmas, it got picked up and has left my area. It's now in Wandsworth, London.",
+            img: "img/apple-2026-12-29-left.jpg" }
         ]
       }
     ]

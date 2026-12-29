@@ -22,25 +22,14 @@
   "major": true
  },
  {
-  "key": "ID-004|2026-12-29T13:49",
+  "key": "ID-004|2026-12-29T17:32",
   "id": "ID-004",
   "name": "AirTag",
   "trip": "AirTag to Apple Park",
-  "date": "2026-12-29T13:49",
-  "title": "It's finally moving!",
-  "text": "After four days in a postbox over Christmas, Royal Mail has picked it up. It's on the road in South West London.",
-  "img": "img/apple-2026-12-29-moving.jpg",
-  "major": true
- },
- {
-  "key": "ID-004|2026-12-29T14:02",
-  "id": "ID-004",
-  "name": "AirTag",
-  "trip": "AirTag to Apple Park",
-  "date": "2026-12-29T14:02",
-  "title": "Going round the area",
-  "text": "It hasn't gone far yet. It looks like it's riding along on the rest of the post round before heading to the depot.",
-  "img": "img/apple-2026-12-29-round.jpg",
+  "date": "2026-12-29T17:32",
+  "title": "Left my area in the courier's van",
+  "text": "After four days in the postbox over Christmas, it got picked up and has left my area. It's now in Wandsworth, London.",
+  "img": "img/apple-2026-12-29-left.jpg",
   "major": false
  },
  {
