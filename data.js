@@ -39,7 +39,10 @@ const DEVICES = [
             text: "Royal Mail International Tracked to John Ternus, Apple's CEO, at 1 Apple Park Way. A letter goes inside asking for it to be sent back." },
           { date: "2026-12-25T11:59", title: "Posted in the postbox", type: "hl",
             text: "Dropped in the postbox on Christmas Day. Still in London, with 8,637 km to go to Apple Park.",
-            img: "img/2026-12-25-airtag-london.jpg" }
+            img: "img/2026-12-25-airtag-london.jpg" },
+          { date: "2026-12-29T13:49", title: "It's finally moving!", type: "hl",
+            text: "After four days in a postbox over Christmas, Royal Mail has picked it up. It's on the road in South West London.",
+            img: "img/apple-2026-12-29-moving.jpg" }
         ]
       }
     ]
