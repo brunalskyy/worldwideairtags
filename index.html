@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="img/logo.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="glow"></div>
@@ -25,18 +25,7 @@
     <h1 class="rv">Trackers in the post.<br><em>Where will they end up?</em></h1>
     <p class="rv">I send AirTags and Samsung trackers across the world and follow every step. Real screenshots, real journeys.</p>
     <div class="stats rv" id="stats"></div>
-    <div class="route rv">
-      <svg viewBox="0 0 760 210" fill="none" aria-hidden="true">
-        <path class="arc" d="M640 160 Q 380 -40 120 160" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
-        <path class="arc" d="M640 160 Q 690 90 735 120" stroke="#34c759" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="640" cy="160" r="9" fill="#34c759"/><circle cx="640" cy="160" r="18" stroke="#34c759" stroke-opacity=".35" stroke-width="2"/>
-        <circle cx="120" cy="160" r="7" fill="#f3f5f7"/><circle cx="735" cy="120" r="7" fill="#f3f5f7"/>
-        <text x="640" y="198" fill="#f3f5f7" font-size="15" font-weight="700" text-anchor="middle">London</text>
-        <text x="120" y="198" fill="#8b939e" font-size="15" text-anchor="middle">Cupertino</text>
-        <text x="735" y="158" fill="#8b939e" font-size="15" text-anchor="middle">Łódź</text>
-        <circle r="6" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M640 160 Q 380 -40 120 160"/></circle>
-      </svg>
-    </div>
+    <div class="route rv" id="map"></div>
   </section>
 
   <h2 id="trackers" class="rv">Trackers <small>tap one to see its journey</small></h2>
@@ -94,8 +83,13 @@
 </div>
 <div class="zoom" id="zoom"><img alt=""></div>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="map.js?v=1"></script>
 <script>
+/* ---------- map of every journey ---------- */
+const mapNow = () => drawMap(document.querySelector("#map"), DEVICES);
+mapNow(); addEventListener("resize", mapNow);
+
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

@@ -210,3 +210,9 @@ nav .nl a{white-space:nowrap}.sm{display:none}
 .mid{padding:80px 0;max-width:560px}.mid h1{font-size:clamp(32px,6vw,48px);letter-spacing:-1.6px;line-height:1.08;margin:0 0 12px}.mid p{color:var(--muted);margin:0 0 24px}
 @media(max-width:640px){.sub{grid-template-columns:1fr;padding:18px}.sub .row{flex-direction:column}}
 section[id],h2[id]{scroll-margin-top:80px}#updates h2{margin-top:64px;flex-wrap:wrap}
+
+/* journey map */
+.route a:hover path:nth-child(3),.route a:focus-visible path:nth-child(3){stroke-width:4.5}.route a{outline:none}
+.route .still{animation:none;stroke-dasharray:none;opacity:.85}
+.key{display:flex;justify-content:center;gap:20px;margin-top:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}.key i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+#app .route{margin-top:34px}

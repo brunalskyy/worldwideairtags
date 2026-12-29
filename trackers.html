@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="img/logo.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="glow"></div>
@@ -23,7 +23,8 @@
 <div class="wrap"><footer>WorldwideAirtags · Not affiliated with Apple or Samsung</footer></div>
 <div class="zoom" id="zoom"><img alt=""></div>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="map.js?v=1"></script>
 <script>
 /* trackers.html          = every tracker
    trackers.html#ID-004   = one tracker, newest journey open
@@ -42,6 +43,7 @@ function list() {
   const F = { all: ["All", () => true], moving: ["On the move", moving], home: ["At home", d => !moving(d) && !d.retired], retired: ["Retired", d => d.retired] };
   $("#app").innerHTML = `
     <header class="phead"><h1>All trackers</h1><p>Tap a tracker to see everywhere it's been.</p></header>
+    <div class="route" id="map"></div>
     <div class="fil">${Object.entries(F).map(([k, [n, f]]) => `<button data-f="${k}" class="${k === filter ? "on" : ""}">${n} ${DEVICES.filter(f).length}</button>`).join("")}</div>
     <div class="grid">${DEVICES.filter(F[filter][1]).map(d => {
       const [c, s] = state(d), j = d.journeys[0], km = d.journeys.reduce((a, x) => a + x.km, 0);
@@ -71,21 +73,27 @@ function detail(d, n) {
       <div class="meta"><span class="chip badge ${c}"><i></i>${esc(s)}</span><span class="chip">${esc(d.kind)}</span>${d.app ? `<span class="chip">${esc(d.app)}</span>` : ""}
       ${km ? `<span class="chip">${km.toLocaleString()} km in total</span>` : ""}</div>
       ${UPDATES_URL && !d.retired ? `<a class="all" href="./?t=${esc(d.id)}#updates">Email me when it moves →</a>` : ""}</header>
+    ${J.length ? `<div class="route" id="map"></div>` : ""}
     ${J.length ? `<h2>${moving(d) ? "On its journey now" : "Latest journey"}</h2>${one(J[0], 0)}` : `<h2>Journeys</h2><div class="empty">No journeys yet. Want it to come to you? <a href="./#contact" style="color:var(--green);font-weight:700">Get in touch</a></div>`}
     ${J.length > 1 ? `<h2>Previous journeys <small>tap one to open it</small></h2>${J.slice(1).map((j, i) => one(j, i + 1)).join("")}` : ""}`;
 }
+
+/* all journeys on the list page, just this tracker's on its own page */
+const mapNow = () => { const el = $("#map"), d = DEVICES.find(x => x.id === decodeURIComponent(location.hash.slice(1)).split("/")[0]); if (el) drawMap(el, d ? [d] : DEVICES); };
+addEventListener("resize", mapNow);
 
 function route() {
   const [id, n] = decodeURIComponent(location.hash.slice(1)).split("/");
   const d = DEVICES.find(x => x.id === id);
   d ? detail(d, Math.min(Math.max(+n || 0, 0), d.journeys.length)) : list();
+  mapNow();
   const el = d && n && $("#j" + n); el ? el.scrollIntoView({ block: "center" }) : scrollTo(0, 0);
 }
 addEventListener("hashchange", route); route();
 
 document.addEventListener("click", e => {
   const f = e.target.closest("[data-f]"), h = e.target.closest(".jh"), img = e.target.closest(".st img");
-  if (f) { filter = f.dataset.f; list(); }
+  if (f) { filter = f.dataset.f; list(); mapNow(); }
   if (h) h.setAttribute("aria-expanded", h.parentElement.classList.toggle("on"));
   if (img) { $("#zoom img").src = img.src; $("#zoom").classList.add("on"); }
   else if (e.target.closest("#zoom")) $("#zoom").classList.remove("on");

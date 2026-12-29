@@ -17,6 +17,15 @@
 /* the email updates web address (from Google Apps Script). Empty = sign-up form stays hidden */
 const UPDATES_URL = "https://script.google.com/macros/s/AKfycby7zqLKjwEvJB9gZfZxLzcS9e89Y-m-7qC4ahXW9qqqK0pz-LlCo2J4vAc9b1sGnzN-/exec";
 
+/* every place used in "from" and "to", so the map knows where to put it.
+   build-updates.js stops with an error if one is missing, so no journey gets left off the map */
+const PLACES = {
+  "London, UK": { name: "London", lat: 51.51, lon: -0.13 },
+  "Apple Park, Cupertino": { name: "Cupertino", lat: 37.33, lon: -122.01 },
+  "Łódź, Poland": { name: "Łódź", lat: 51.76, lon: 19.46 },
+  "Apeldoorn, Netherlands": { name: "Apeldoorn", lat: 52.21, lon: 5.97 }
+};
+
 const DEVICES = [
   {
     id: "ID-004", name: "AirTag", kind: "Apple AirTag", app: "Find My", home: true,
