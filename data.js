@@ -33,7 +33,7 @@ const DEVICES = [
     journeys: [
       {
         name: "AirTag to Apple Park", from: "London, UK", to: "Apple Park, Cupertino", km: 8637, icon: "🍎",
-        status: "moving", statusText: "On its way", progress: 8, carrier: "Royal Mail International Tracked",
+        status: "moving", statusText: "On its way", progress: 85, carrier: "Royal Mail International Tracked",
         updates: [
           { date: "2026-12-23T09:15", title: "Postage booked",
             text: "Royal Mail International Tracked to John Ternus, Apple's CEO, at 1 Apple Park Way. A letter goes inside asking for it to be sent back." },
@@ -48,7 +48,16 @@ const DEVICES = [
             img: "img/apple-2026-12-29-evri.jpg" },
           { date: "2026-12-29T20:27", title: "Arrived at Mount Pleasant Mail Centre", type: "hl",
             text: "It's at one of Royal Mail's most famous sorting offices, in central London. The Postal Museum is right next door.",
-            img: "img/apple-2026-12-29-mount-pleasant.jpg" }
+            img: "img/apple-2026-12-29-mount-pleasant.jpg" },
+          { date: "2026-12-29T23:26", title: "Heathrow International Distribution Centre", major: false,
+            text: "The last big sorting centre before it leaves the UK. Royal Mail's own tracking caught up 38 minutes later.",
+            img: "img/apple-2026-12-29-heathrow.jpg" },
+          { date: "2026-12-30T14:54", title: "At the gate", type: "hl", major: false,
+            text: "Next to the planes at Heathrow Terminal 2. A flight to Los Angeles was parked in the same spot, and it took off at 15:38.",
+            img: "img/apple-2026-12-30-gate.jpg" },
+          { date: "2026-12-31T06:15", title: "Landed in Los Angeles", type: "hl",
+            text: "It's in America! Royal Mail still says it's leaving the UK, and the US post office is still waiting for it.",
+            img: "img/apple-2026-12-31-la.jpg" }
         ]
       }
     ]

@@ -55,6 +55,39 @@
   "major": true
  },
  {
+  "key": "ID-004|2026-12-29T23:26",
+  "id": "ID-004",
+  "name": "AirTag",
+  "trip": "AirTag to Apple Park",
+  "date": "2026-12-29T23:26",
+  "title": "Heathrow International Distribution Centre",
+  "text": "The last big sorting centre before it leaves the UK. Royal Mail's own tracking caught up 38 minutes later.",
+  "img": "img/apple-2026-12-29-heathrow.jpg",
+  "major": false
+ },
+ {
+  "key": "ID-004|2026-12-30T14:54",
+  "id": "ID-004",
+  "name": "AirTag",
+  "trip": "AirTag to Apple Park",
+  "date": "2026-12-30T14:54",
+  "title": "At the gate",
+  "text": "Next to the planes at Heathrow Terminal 2. A flight to Los Angeles was parked in the same spot, and it took off at 15:38.",
+  "img": "img/apple-2026-12-30-gate.jpg",
+  "major": false
+ },
+ {
+  "key": "ID-004|2026-12-31T06:15",
+  "id": "ID-004",
+  "name": "AirTag",
+  "trip": "AirTag to Apple Park",
+  "date": "2026-12-31T06:15",
+  "title": "Landed in Los Angeles",
+  "text": "It's in America! Royal Mail still says it's leaving the UK, and the US post office is still waiting for it.",
+  "img": "img/apple-2026-12-31-la.jpg",
+  "major": true
+ },
+ {
   "key": "ID-001|2026-12-21T21:09",
   "id": "ID-001",
   "name": "UGREEN card",
