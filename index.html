@@ -123,8 +123,11 @@ const LOGO = {
 };
 /* order on the page: Instagram | YouTube (main) | TikTok. Edit when a new video drops. */
 const VIDEOS = [
+  { pf:"Instagram", title:"My AirTag is on a motorway in LA at 1am", date:"2027-01-01", img:"img/video-motorway.jpg", url:"https://www.instagram.com/reel/DhpysJHhnG9/" },
+  { pf:"YouTube", title:"My AirTag is on a motorway in LA at 1am", date:"2027-01-01", img:"img/video-motorway.jpg", url:"https://www.youtube.com/shorts/J6ZR86dkLKU", main:true },
+  { pf:"TikTok", title:"My AirTag is on a motorway in LA at 1am", date:"2027-01-01", img:"img/video-motorway.jpg", url:"https://www.tiktok.com/@worldwideairtags/video/7725813815740353814" },
   { pf:"YouTube", title:"I Sent a 77p Tracker to AirTag Alex. It Went to the Wrong Town", date:"2026-12-29", img:"img/video-wrong-delivery.jpg", url:"https://www.youtube.com/watch?v=2neNBJKqb9k" },
-  { pf:"YouTube", title:"My Grandma Had To Pay For Her Own Present (Tracker to Poland)", date:"2026-12-31", img:"img/video-grandma.jpg", url:"https://www.youtube.com/watch?v=pzX-F_Gxl6g", main:true },
+  { pf:"YouTube", title:"My Grandma Had To Pay For Her Own Present (Tracker to Poland)", date:"2026-12-31", img:"img/video-grandma.jpg", url:"https://www.youtube.com/watch?v=pzX-F_Gxl6g" },
   { pf:"YouTube", title:"I posted a 77p tracker and it went to the wrong town", date:"2026-12-31", views:1100, img:"img/video-wrong-town.jpg", url:"https://www.youtube.com/shorts/VPnfS-d7vpE" },
 ];
 $("#vids").innerHTML = VIDEOS.map(v => `
