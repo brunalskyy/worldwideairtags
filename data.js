@@ -33,7 +33,7 @@ const DEVICES = [
     journeys: [
       {
         name: "AirTag to Apple Park", from: "London, UK", to: "Apple Park, Cupertino", km: 8637, icon: "🍎",
-        status: "moving", statusText: "On its way", progress: 85, carrier: "Royal Mail International Tracked",
+        status: "moving", statusText: "On its way", progress: 87, carrier: "Royal Mail International Tracked",
         updates: [
           { date: "2026-12-23T09:15", title: "Postage booked",
             text: "Royal Mail International Tracked to John Ternus, Apple's CEO, at 1 Apple Park Way. A letter goes inside asking for it to be sent back." },
@@ -57,7 +57,10 @@ const DEVICES = [
             img: "img/apple-2026-12-30-gate.jpg" },
           { date: "2026-12-31T06:15", title: "Landed in Los Angeles", type: "hl",
             text: "It's in America! Royal Mail still says it's leaving the UK, and the US post office is still waiting for it.",
-            img: "img/apple-2026-12-31-la.jpg" }
+            img: "img/apple-2026-12-31-la.jpg" },
+          { date: "2027-01-01T08:43", title: "Over to the US post", type: "hl", major: false,
+            text: "It moved down the road, to what looks like the airport building where the US post office checks mail from abroad. Royal Mail has just noticed it's in America, a day late.",
+            img: "img/apple-2027-01-01-la-mail.jpg" }
         ]
       }
     ]
